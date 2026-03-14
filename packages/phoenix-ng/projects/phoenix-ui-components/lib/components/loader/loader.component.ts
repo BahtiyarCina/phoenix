@@ -9,8 +9,8 @@ import { ErrorMessageService } from '../../services/error-message-service';
 })
 export class LoaderComponent {
   @Input() loaded = false;
-  @Input() progress: number;
-  public error: Error;
+  @Input() progress?: number;
+  public error?: Error;
 
   constructor(private errorMessageService: ErrorMessageService) {
     this.errorMessageService.subscribeToError((error) => {
@@ -18,5 +18,21 @@ export class LoaderComponent {
         this.error = error;
       }
     });
+  }
+
+  public get hasError(): boolean {
+    return this.error !== undefined;
+  }
+
+  public get progressText(): string {
+    if (this.progress === undefined) {
+      return 'Preparing viewer resources...';
+    }
+
+    return `Loading resources (${Math.round(this.progress)}%)...`;
+  }
+
+  public refreshPage() {
+    window.location.reload();
   }
 }

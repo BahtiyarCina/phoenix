@@ -5,6 +5,10 @@ import { InfoLogger } from './helpers/info-logger';
 import { getLabelTitle } from './helpers/labels';
 import type { Configuration } from './lib/types/configuration';
 import { PhoenixLoader } from './loaders/phoenix-loader';
+import type {
+  EventCollections,
+  EventMetadata,
+} from './loaders/event-data-loader';
 import { LoadingManager } from './managers/loading-manager';
 import { StateManager } from './managers/state-manager';
 import type { AnimationPreset } from './managers/three-manager/animations-manager';
@@ -36,9 +40,11 @@ export class EventDisplay {
   /** An object containing event data. */
   private eventsData: PhoenixEventsData;
   /** Array containing callbacks to be called when events change. */
-  private onEventsChange: ((events: any) => void)[] = [];
+  private onEventsChange: ((events: string[]) => void)[] = [];
   /** Array containing callbacks to be called when the displayed event changes. */
-  private onDisplayedEventChange: ((nowDisplayingEvent: any) => void)[] = [];
+  private onDisplayedEventChange: ((
+    nowDisplayingEvent: PhoenixEventData,
+  ) => void)[] = [];
   /** Three manager for three.js operations. */
   private graphicsLibrary: ThreeManager;
   /** Info logger for storing event display logs. */
@@ -577,7 +583,7 @@ export class EventDisplay {
    * Get the different collections for the current stored event.
    * @returns List of strings, each representing a collection of the event displayed.
    */
-  public getCollections(): { [key: string]: string[] } {
+  public getCollections(): EventCollections {
     if (this.configuration.eventDataLoader) {
       return this.configuration.eventDataLoader.getCollections();
     }
@@ -591,7 +597,7 @@ export class EventDisplay {
    * @returns Unsubscribe function to remove the callback.
    */
   public listenToDisplayedEventChange(
-    callback: (event: any) => any,
+    callback: (event: PhoenixEventData) => void,
   ): () => void {
     this.onDisplayedEventChange.push(callback);
     return () => {
@@ -609,7 +615,7 @@ export class EventDisplay {
    * @returns Unsubscribe function to remove the callback.
    */
   public listenToLoadedEventsChange(
-    callback: (events: any) => any,
+    callback: (events: string[]) => void,
   ): () => void {
     this.onEventsChange.push(callback);
     return () => {
@@ -624,7 +630,7 @@ export class EventDisplay {
    * Get metadata associated to the displayed event (experiment info, time, run, event...).
    * @returns Metadata of the displayed event.
    */
-  public getEventMetadata(): any[] {
+  public getEventMetadata(): EventMetadata {
     if (this.configuration.eventDataLoader) {
       return this.configuration.eventDataLoader.getEventMetadata();
     }

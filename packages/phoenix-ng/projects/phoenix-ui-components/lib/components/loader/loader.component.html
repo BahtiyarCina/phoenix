@@ -1,21 +1,39 @@
 <div
   class="loader-wrapper d-flex position-absolute flex-column justify-content-center align-items-center w-100 h-100 p-5 text-center"
   [ngClass]="{ 'load-complete': loaded }"
+  [attr.aria-busy]="!loaded"
 >
-  <ng-container *ngIf="error === undefined; else errorContainer">
-    <img src="assets/images/logo-small.svg" alt="Loader" />
-    <p class="mt-5">
-      Loading...<br />
-      <small class="text-muted">(This may take a while)</small>
+  <ng-container *ngIf="!hasError; else errorContainer">
+    <img src="assets/images/logo-small.svg" alt="Phoenix loading logo" />
+    <p class="mt-5" role="status" aria-live="polite">
+      {{ progressText }}<br />
+      <small class="text-muted"
+        >Large geometry and event files can take a minute.</small
+      >
     </p>
-    <div class="loading-bar" *ngIf="progress !== undefined">
+    <div
+      class="loading-bar"
+      *ngIf="progress !== undefined"
+      role="progressbar"
+      aria-label="Loading progress"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="100"
+      [attr.aria-valuenow]="progress"
+    >
       <span [style]="{ width: progress + '%' }"></span>
     </div>
   </ng-container>
   <ng-template #errorContainer>
-    <p>
-      An error occurred while loading the application. Please try refreshing the
-      page.
+    <p class="error-message" role="alert" aria-live="assertive">
+      We could not finish loading Phoenix. Check your network connection and try
+      again.
     </p>
+    <button
+      type="button"
+      class="btn btn-primary loader-refresh-btn"
+      (click)="refreshPage()"
+    >
+      Refresh page
+    </button>
   </ng-template>
 </div>

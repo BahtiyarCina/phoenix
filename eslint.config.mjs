@@ -35,11 +35,15 @@ export default [
 
     rules: {
         "prettier/prettier": ["error", {
-            endOfLine: "auto",
+            endOfLine: "lf",
         }],
 
         "@typescript-eslint/no-explicit-any": "off",
-        "@typescript-eslint/no-unused-vars": "off",
+        "@typescript-eslint/no-unused-vars": ["warn", {
+            argsIgnorePattern: "^_",
+            varsIgnorePattern: "^_",
+            caughtErrorsIgnorePattern: "^_",
+        }],
         "@typescript-eslint/no-inferrable-types": "off",
         "@typescript-eslint/explicit-module-boundary-types": "off",
         "@typescript-eslint/no-empty-function": "off",

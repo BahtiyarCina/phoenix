@@ -2,10 +2,12 @@
 
 * [Introduction](#introduction)
 * [Example loaders](#example-loaders)
+* [Loader lifecycle checklist](#loader-lifecycle-checklist)
 * [Creating a custom event data loader](#creating-a-custom-event-data-loader)
   * [Handling new physics objects](#handling-new-physics-objects)
   * [Coding a custom loader](#coding-a-custom-loader)
   * [Using the custom loader](#using-the-custom-loader)
+* [Testing custom loaders](#testing-custom-loaders)
 
 ## Introduction
 
@@ -21,6 +23,19 @@ The [`EventDataLoader`](../../packages/phoenix-event-display/src/loaders/event-d
 * Extended from `PhoenixLoader`
   * [`JiveXMLLoader`](../../packages/phoenix-event-display/src/loaders/jivexml-loader.ts)
   * [`CMSLoader`](../../packages/phoenix-event-display/src/loaders/cms-loader.ts)
+
+## Loader lifecycle checklist
+
+When implementing a loader, this sequence keeps the integration predictable:
+
+1. Parse raw input to a JS object/structure.
+1. Convert parsed data into a Phoenix-friendly event object.
+1. Implement [`getEventsList`](../../packages/phoenix-event-display/src/loaders/event-data-loader.ts) so UI can switch events.
+1. Implement [`buildEventData`](../../packages/phoenix-event-display/src/loaders/event-data-loader.ts) to create three.js objects and wire menu entries.
+1. Implement metadata and collection methods (`getCollections`, `getCollection`, `getEventMetadata`) so the info panel and menu remain in sync.
+1. Implement label helpers (`addLabelToEventObject`, `getLabelsObject`) if your users need annotation workflows.
+
+For extending an existing format, prefer extending `PhoenixLoader` and overriding only the conversion + object-specific parts.
 
 ## Creating a custom event data loader
 
@@ -180,3 +195,17 @@ fetch('path/to/your/event/file.custom')
 
   });
 ```
+
+## Testing custom loaders
+
+At minimum, add three tests in `packages/phoenix-event-display/src/tests/loaders`:
+
+1. A conversion test that verifies your raw format maps to the expected Phoenix event shape.
+1. A rendering integration test that calls `buildEventData` and verifies at least one expected object/group is added.
+1. A metadata and collection test that verifies `getCollections`, `getCollection`, and `getEventMetadata` return stable values.
+
+Good references:
+
+* [`phoenix-loader.test.ts`](../../packages/phoenix-event-display/src/tests/loaders/phoenix-loader.test.ts)
+* [`jivexml-loader.test.ts`](../../packages/phoenix-event-display/src/tests/loaders/jivexml-loader.test.ts)
+* [`cms-loader.test.ts`](../../packages/phoenix-event-display/src/tests/loaders/cms-loader.test.ts)

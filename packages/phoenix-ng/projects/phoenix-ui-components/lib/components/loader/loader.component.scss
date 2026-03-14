@@ -36,9 +36,17 @@
       transition: all 0.5s;
     }
   }
+
+  .error-message {
+    max-width: 32rem;
+  }
+
+  .loader-refresh-btn {
+    margin-top: 1rem;
+  }
 }
 
-@keyframes app-loader_loader {
+@keyframes loader {
   0%,
   100% {
     transform: scale(0.1) rotateZ(0deg);

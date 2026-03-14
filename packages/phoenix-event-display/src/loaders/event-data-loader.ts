@@ -6,6 +6,24 @@ import type {
   PhoenixEventsData,
 } from '../lib/types/event-data';
 
+/** Collection names grouped by object type. */
+export type EventCollections = Record<string, string[]>;
+
+/** Metadata entry shape consumed by Phoenix UI. */
+export interface EventMetadataEntry {
+  label: string;
+  value: unknown;
+}
+
+/** List of metadata entries for the currently displayed event. */
+export type EventMetadata = EventMetadataEntry[];
+
+/** Labels grouped by event data type, collection, and object index. */
+export type EventLabels = Record<
+  string,
+  Record<string, Record<string, unknown>>
+>;
+
 /**
  * Event data loader for implementing different event data loaders.
  */
@@ -22,13 +40,13 @@ export interface EventDataLoader {
   getEventsList(eventsData: PhoenixEventsData): string[];
 
   /** Get collection names grouped by object type. */
-  getCollections(): { [key: string]: string[] };
+  getCollections(): EventCollections;
 
   /** Get all objects in a collection by name. */
-  getCollection(collectionName: string): any;
+  getCollection(collectionName: string): unknown;
 
   /** Get metadata for the current event. */
-  getEventMetadata(): any[];
+  getEventMetadata(): EventMetadata;
 
   /** Add a label to an event object. Returns a unique label ID. */
   addLabelToEventObject(
@@ -38,5 +56,5 @@ export interface EventDataLoader {
   ): string;
 
   /** Get the labels object. */
-  getLabelsObject(): { [key: string]: any };
+  getLabelsObject(): EventLabels;
 }
