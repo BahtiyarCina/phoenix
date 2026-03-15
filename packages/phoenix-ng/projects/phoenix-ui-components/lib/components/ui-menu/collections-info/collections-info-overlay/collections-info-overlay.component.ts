@@ -68,17 +68,21 @@ export class CollectionsInfoOverlayComponent implements OnInit, OnDestroy {
     const eventDataGroup = this.getEventDataGroup();
     this.selectedCollection = selectedCollection;
 
-    this.showingCollection = this.eventDisplay
-      .getCollection(selectedCollection)
-      .map((object: any) => ({
-        ...object,
-        isCut: !eventDataGroup.getObjectByProperty('uuid', object.uuid)
-          ?.visible,
-      }));
+    const collection = this.eventDisplay.getCollection(selectedCollection);
+    if (!Array.isArray(collection)) {
+      this.showingCollection = [];
+      this.collectionColumns = [];
+      return;
+    }
 
-    this.collectionColumns = Object.keys(this.showingCollection[0]).filter(
-      (column) => !this.excludedColumns.includes(column),
-    );
+    this.showingCollection = collection.map((object: any) => ({
+      ...object,
+      isCut: !eventDataGroup.getObjectByProperty('uuid', object.uuid)?.visible,
+    }));
+
+    this.collectionColumns = Object.keys(
+      this.showingCollection[0] ?? {},
+    ).filter((column) => !this.excludedColumns.includes(column));
   }
 
   sort(column: string, order: string) {
