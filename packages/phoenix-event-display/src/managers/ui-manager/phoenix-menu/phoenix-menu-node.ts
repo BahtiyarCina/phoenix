@@ -6,6 +6,8 @@ import { type PhoenixMenuConfigs } from './config-types';
 export class PhoenixMenuNode {
   /** Name of the node. */
   name: string;
+  /** Optional description shown in UI help tooltip. */
+  description?: string;
   /** Icon of the node. */
   icon: string;
   /** Function on toggling the node. */
@@ -47,6 +49,7 @@ export class PhoenixMenuNode {
     children?: PhoenixMenuNode[],
     configs?: PhoenixMenuConfigs[keyof PhoenixMenuConfigs][],
     parent?: PhoenixMenuNode,
+    description?: string,
   ) {
     this.name = name;
     if (icon) this.icon = icon;
@@ -54,6 +57,7 @@ export class PhoenixMenuNode {
     if (children) this.children = children;
     if (configs) this.configs = configs;
     if (parent) this.parent = parent;
+    if (description) this.description = description;
   }
 
   /**

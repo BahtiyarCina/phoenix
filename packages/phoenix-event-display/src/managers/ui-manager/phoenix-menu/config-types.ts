@@ -2,6 +2,7 @@
 export type ConfigLabel = {
   type: keyof PhoenixMenuConfigs;
   label: string;
+  description?: string;
   group?: string;
   hidden?: boolean;
 };

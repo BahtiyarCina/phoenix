@@ -24,6 +24,18 @@
         <span class="item-name" [title]="currentNode.name">{{
           currentNode.name
         }}</span>
+        <ng-container *ngIf="getNodeInfo(currentNode) as nodeInfo">
+          <button
+            type="button"
+            class="item-info-button"
+            [matTooltip]="nodeInfo"
+            matTooltipPosition="above"
+            matTooltipTouchGestures="off"
+            [attr.aria-label]="'Info about ' + currentNode.name"
+          >
+            i
+          </button>
+        </ng-container>
       </span>
     </ng-template>
   </div>
@@ -62,7 +74,19 @@
               *ngIf="config.type !== 'button'"
               [ngClass]="{ 'font-weight-bold w-100': config.type === 'label' }"
             >
-              {{ config.label }}
+              <span>{{ config.label }}</span>
+              <ng-container *ngIf="getConfigInfo(config) as configInfo">
+                <button
+                  type="button"
+                  class="item-info-button"
+                  [matTooltip]="configInfo"
+                  matTooltipPosition="left"
+                  matTooltipTouchGestures="off"
+                  [attr.aria-label]="'Info about ' + config.label"
+                >
+                  i
+                </button>
+              </ng-container>
             </label>
             <div
               class="item-config-data"
@@ -93,6 +117,9 @@
                 *ngSwitchCase="'button'"
                 class="w-100"
                 (click)="config.onClick()"
+                [matTooltip]="getConfigInfo(config)"
+                matTooltipPosition="left"
+                matTooltipTouchGestures="off"
                 mat-button
                 mat-stroked-button
               >

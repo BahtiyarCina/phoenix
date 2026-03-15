@@ -24,6 +24,10 @@
       text-overflow: ellipsis;
     }
 
+    .item-info-button {
+      margin-left: 0.35rem;
+    }
+
     .item-icon {
       margin-right: 0.2rem;
     }
@@ -80,6 +84,8 @@
 
         .item-config-label {
           width: 30%;
+          display: flex;
+          align-items: center;
         }
 
         .item-config-data {
@@ -107,6 +113,27 @@
       width: 100%;
       height: 100%;
       vertical-align: top;
+    }
+  }
+
+  .item-info-button {
+    border: 1px solid var(--phoenix-options-icon-bg);
+    background: transparent;
+    color: var(--phoenix-text-color-secondary);
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    line-height: 1;
+    padding: 0;
+    cursor: help;
+
+    &:hover {
+      background: var(--phoenix-options-icon-bg);
+      color: var(--phoenix-text-color);
     }
   }
 
