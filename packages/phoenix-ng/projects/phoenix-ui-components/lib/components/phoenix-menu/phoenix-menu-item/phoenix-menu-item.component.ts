@@ -16,9 +16,9 @@ import type { PhoenixMenuNode } from 'phoenix-event-display';
   encapsulation: ViewEncapsulation.None,
 })
 export class PhoenixMenuItemComponent {
-  @Input() currentNode: PhoenixMenuNode;
-  @ViewChild('phoenixMenuItem') phoenixMenuItem: ElementRef<HTMLDivElement>;
-  configTop: number;
+  @Input() currentNode!: PhoenixMenuNode;
+  @ViewChild('phoenixMenuItem') phoenixMenuItem!: ElementRef<HTMLDivElement>;
+  configTop!: number;
 
   private readonly nodeDescriptionByName: Record<string, string> = {
     'Event Data':
